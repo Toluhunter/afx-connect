@@ -1,0 +1,164 @@
+/* ── Admin Login ────────────────────────────────────────────────────────── */
+
+.admin-login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: linear-gradient(160deg, #0f1712 0%, #1a2e1f 50%, #0f1712 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-login-shell::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6,137,39,0.12) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.admin-login-shell::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6,137,39,0.08) 0%, transparent 70%);
+  bottom: -50px;
+  left: -50px;
+}
+
+.admin-login-card {
+  position: relative;
+  z-index: 1;
+  background: #1a2e1f;
+  border: 1px solid rgba(6,137,39,0.3);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10) var(--space-8);
+  width: 100%;
+  max-width: 440px;
+  box-shadow:
+    0 32px 64px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(6,137,39,0.1) inset;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.admin-login__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.admin-login__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-login__brand-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+}
+
+.admin-login__brand-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary-60);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+}
+
+.admin-login__heading { text-align: center; }
+
+.admin-login__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.admin-login__subtitle {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.4);
+  margin-top: var(--space-1);
+}
+
+/* Override input styles for dark background */
+.admin-login-card .afx-input-label { color: rgba(255,255,255,0.75); }
+
+.admin-login-card .afx-input-control {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.admin-login-card .afx-input-control:hover { border-color: var(--color-primary-60); }
+
+.admin-login-card .afx-input-field {
+  color: #ffffff;
+}
+
+.admin-login-card .afx-input-field::placeholder { color: rgba(255,255,255,0.3); }
+
+.admin-login-card .afx-input-suffix--toggle { color: rgba(255,255,255,0.4); }
+.admin-login-card .afx-input-suffix--toggle:hover { color: rgba(255,255,255,0.8); }
+
+.admin-login-card .login-demo-hint {
+  background: rgba(6,137,39,0.12);
+  border-color: rgba(6,137,39,0.3);
+}
+
+.admin-login-card .login-demo-hint__label { color: var(--color-primary-60); }
+.admin-login-card .login-demo-hint__val { color: rgba(255,255,255,0.6); }
+.admin-login-card .login-demo-hint__val strong { color: rgba(255,255,255,0.9); }
+
+/* ── 404 Not Found ──────────────────────────────────────────────────────── */
+
+.notfound-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  background: var(--color-surface);
+}
+
+.notfound-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  max-width: 400px;
+}
+
+.notfound-code {
+  font-size: 6rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-15);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-primary-40), var(--color-primary-15));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.notfound-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.notfound-desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+}
