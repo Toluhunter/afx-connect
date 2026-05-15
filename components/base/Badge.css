@@ -1,0 +1,102 @@
+/* ── AFX Badge ──────────────────────────────────────────────────────────── */
+
+.afx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ── Sizes ────────────────────────────────────────────────────────────── */
+.afx-badge--sm {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+.afx-badge--md {
+  font-size: var(--font-size-xs);
+  padding: 4px 10px;
+}
+
+/* ── Dot ──────────────────────────────────────────────────────────────── */
+.afx-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Status Variants ──────────────────────────────────────────────────── */
+.afx-badge--active {
+  background-color: var(--badge-active-bg);
+  color: var(--badge-active-text);
+}
+
+.afx-badge--suspended {
+  background-color: var(--badge-suspended-bg);
+  color: var(--badge-suspended-text);
+}
+
+.afx-badge--pending {
+  background-color: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+}
+
+.afx-badge--draft {
+  background-color: var(--badge-draft-bg);
+  color: var(--badge-draft-text);
+}
+
+/* published = active styling */
+.afx-badge--published {
+  background-color: var(--badge-active-bg);
+  color: var(--badge-active-text);
+}
+
+/* ── Notification Category Variants ───────────────────────────────────── */
+.afx-badge--official {
+  background-color: var(--badge-official-bg);
+  color: var(--badge-official-text);
+}
+
+.afx-badge--community {
+  background-color: var(--badge-community-bg);
+  color: var(--badge-community-text);
+}
+
+.afx-badge--security {
+  background-color: var(--badge-security-bg);
+  color: var(--badge-security-text);
+}
+
+.afx-badge--event {
+  background-color: var(--badge-event-bg);
+  color: var(--badge-event-text);
+}
+
+/* ── Semantic Variants ────────────────────────────────────────────────── */
+.afx-badge--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.afx-badge--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.afx-badge--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.afx-badge--proposal {
+  background-color: var(--badge-community-bg);
+  color: var(--badge-community-text);
+}

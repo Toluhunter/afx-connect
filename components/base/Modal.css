@@ -1,0 +1,132 @@
+/* ── AFX Modal ──────────────────────────────────────────────────────────── */
+
+.afx-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 18, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-base),
+    visibility var(--transition-base);
+  backdrop-filter: blur(2px);
+}
+
+.afx-modal-overlay--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Modal panel ──────────────────────────────────────────────────────── */
+.afx-modal {
+  background: var(--color-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--space-16));
+  width: 100%;
+  transform: translateY(12px) scale(0.98);
+  transition: transform var(--transition-base);
+  overflow: hidden;
+}
+
+.afx-modal-overlay--visible .afx-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* ── Sizes ────────────────────────────────────────────────────────────── */
+.afx-modal--sm  { max-width: 480px; }
+.afx-modal--md  { max-width: 600px; }
+.afx-modal--lg  { max-width: 800px; }
+.afx-modal--xl  { max-width: 1000px; }
+.afx-modal--full {
+  max-width: none;
+  width: calc(100vw - var(--space-8));
+  max-height: calc(100vh - var(--space-8));
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.afx-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+}
+
+.afx-modal__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+}
+
+.afx-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+  margin-left: var(--space-4);
+}
+
+.afx-modal__close:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* ── Body ─────────────────────────────────────────────────────────────── */
+.afx-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.afx-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+}
+
+/* ── Mobile: full-screen sheet ────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .afx-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .afx-modal {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92vh;
+    width: 100%;
+    transform: translateY(100%);
+  }
+
+  .afx-modal-overlay--visible .afx-modal {
+    transform: translateY(0);
+  }
+
+  .afx-modal--full {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}

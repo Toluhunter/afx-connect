@@ -1,0 +1,181 @@
+/* ── AFX Button ─────────────────────────────────────────────────────────── */
+
+.afx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.afx-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ── Sizes ────────────────────────────────────────────────────────────── */
+.afx-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.afx-btn--md {
+  height: 40px;
+  padding: 0 var(--space-5);
+  font-size: var(--font-size-sm);
+}
+
+.afx-btn--lg {
+  height: 48px;
+  padding: 0 var(--space-6);
+  font-size: var(--font-size-base);
+}
+
+/* ── Full Width ───────────────────────────────────────────────────────── */
+.afx-btn--full {
+  width: 100%;
+}
+
+/* ── Icon Only ────────────────────────────────────────────────────────── */
+.afx-btn--icon-only.afx-btn--sm  { width: 32px; padding: 0; }
+.afx-btn--icon-only.afx-btn--md  { width: 40px; padding: 0; }
+.afx-btn--icon-only.afx-btn--lg  { width: 48px; padding: 0; }
+
+/* ── Primary ──────────────────────────────────────────────────────────── */
+.afx-btn--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.afx-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-90);
+  border-color: var(--color-primary-90);
+  box-shadow: var(--shadow-primary);
+}
+
+.afx-btn--primary:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Secondary ────────────────────────────────────────────────────────── */
+.afx-btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.afx-btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-primary-15);
+}
+
+.afx-btn--secondary:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Ghost ────────────────────────────────────────────────────────────── */
+.afx-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.afx-btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.afx-btn--ghost:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Danger ───────────────────────────────────────────────────────────── */
+.afx-btn--danger {
+  background-color: transparent;
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.afx-btn--danger:hover:not(:disabled) {
+  background-color: var(--color-error-bg);
+}
+
+.afx-btn--danger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+/* ── Icon variant (same as ghost but tighter) ─────────────────────────── */
+.afx-btn--icon {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+}
+
+.afx-btn--icon:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* ── Disabled state ───────────────────────────────────────────────────── */
+.afx-btn:disabled,
+.afx-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Loading state ────────────────────────────────────────────────────── */
+.afx-btn--loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.afx-btn--loading .afx-btn__label,
+.afx-btn--loading .afx-btn__icon {
+  opacity: 0.6;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────── */
+.afx-btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.65s linear infinite;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Icon sizing ──────────────────────────────────────────────────────── */
+.afx-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.afx-btn--sm .afx-btn__icon svg { width: 14px; height: 14px; }
+.afx-btn--md .afx-btn__icon svg { width: 16px; height: 16px; }
+.afx-btn--lg .afx-btn__icon svg { width: 18px; height: 18px; }
