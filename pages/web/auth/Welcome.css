@@ -1,0 +1,189 @@
+/* ── Welcome / Onboarding Page ──────────────────────────────────────────── */
+
+.welcome-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: linear-gradient(160deg, #f0faf3 0%, #ffffff 60%, #f8fffe 100%);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10) var(--space-8);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle green tint at top */
+.welcome-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), #04a032);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+/* ── Progress Dots ────────────────────────────────────────────────────── */
+.welcome-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.welcome-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  transition: width var(--transition-base), background-color var(--transition-base);
+}
+
+.welcome-dot--active {
+  width: 24px;
+  background: var(--color-primary);
+}
+
+.welcome-dot--done {
+  background: var(--color-primary-60);
+}
+
+/* ── Step Content ─────────────────────────────────────────────────────── */
+.welcome-step {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Feature Step ─────────────────────────────────────────────────────── */
+.welcome-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  animation: welcomeStepIn var(--transition-slow) ease;
+}
+
+@keyframes welcomeStepIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.welcome-feature__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-15);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.welcome-feature__count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.welcome-feature__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.welcome-feature__desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: 320px;
+}
+
+/* ── Final Step ───────────────────────────────────────────────────────── */
+.welcome-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  animation: welcomeStepIn var(--transition-slow) ease;
+}
+
+.welcome-final__icon {
+  animation: successPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes successPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.welcome-final__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.welcome-final__desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.welcome-final__desc strong { color: var(--color-primary); }
+
+/* ── Navigation ───────────────────────────────────────────────────────── */
+.welcome-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* ── Skip ─────────────────────────────────────────────────────────────── */
+.welcome-skip {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  transition: color var(--transition-fast);
+  margin-top: calc(var(--space-4) * -1);
+}
+
+.welcome-skip:hover { color: var(--color-primary); }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .welcome-shell { align-items: flex-start; padding-top: var(--space-8); }
+
+  .welcome-card {
+    padding: var(--space-8) var(--space-5);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  .welcome-feature__title,
+  .welcome-final__title { font-size: var(--font-size-xl); }
+}
