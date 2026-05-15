@@ -1,0 +1,337 @@
+/* ── AFX Sidebar ────────────────────────────────────────────────────────── */
+
+.afx-sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  transition: width var(--transition-slow);
+  overflow: hidden;
+  z-index: var(--z-sticky);
+}
+
+.afx-sidebar--collapsed {
+  width: var(--sidebar-width-collapsed);
+}
+
+/* ── Brand ────────────────────────────────────────────────────────────── */
+.afx-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+  min-height: var(--topbar-height);
+}
+
+.afx-sidebar__logo {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.afx-sidebar__logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.afx-sidebar__logo-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.afx-sidebar__brand-text {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity var(--transition-slow), width var(--transition-slow);
+}
+
+.afx-sidebar__brand-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.afx-sidebar__brand-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  white-space: nowrap;
+}
+
+/* Hide text labels when collapsed */
+.afx-sidebar--collapsed .afx-sidebar__brand-text,
+.afx-sidebar--collapsed .afx-sidebar__brand-sub {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* ── Collapse Button ──────────────────────────────────────────────────── */
+.afx-sidebar__collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.afx-sidebar__collapse-btn:hover {
+  background-color: var(--color-primary-15);
+  color: var(--color-primary);
+  border-color: var(--color-primary-40);
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────── */
+.afx-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4) var(--space-3);
+  scrollbar-width: none;
+}
+
+.afx-sidebar__nav::-webkit-scrollbar { display: none; }
+
+.afx-sidebar__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.afx-sidebar__nav-item { list-style: none; }
+
+.afx-sidebar__nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+  min-height: 40px;
+}
+
+.afx-sidebar__nav-link:hover {
+  background-color: var(--color-primary-15);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.afx-sidebar__nav-link--active {
+  background-color: var(--color-primary-15);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.afx-sidebar__nav-link--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: var(--color-primary);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.afx-sidebar__nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.afx-sidebar__nav-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--transition-slow);
+}
+
+.afx-sidebar--collapsed .afx-sidebar__nav-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* ── Badge ────────────────────────────────────────────────────────────── */
+.afx-sidebar__badge {
+  background: var(--color-error);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  line-height: 1.4;
+  flex-shrink: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.afx-sidebar--collapsed .afx-sidebar__badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  font-size: 0;
+  opacity: 1;
+}
+
+/* ── Footer / User ────────────────────────────────────────────────────── */
+.afx-sidebar__footer {
+  padding: var(--space-3) var(--space-3);
+  border-top: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+}
+
+.afx-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-2) var(--space-1);
+}
+
+.afx-sidebar__user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-15);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.afx-sidebar__user-avatar--admin {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.afx-sidebar__user-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity var(--transition-slow);
+}
+
+.afx-sidebar--collapsed .afx-sidebar__user-info,
+.afx-sidebar--collapsed .afx-sidebar__logout {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.afx-sidebar__user-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.afx-sidebar__user-lga {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.afx-sidebar__logout {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.afx-sidebar__logout:hover {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* ── Mobile Behaviour ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .afx-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow), width var(--transition-slow);
+    z-index: var(--z-modal);
+    width: var(--sidebar-width) !important; /* Always full width on mobile */
+  }
+
+  .afx-sidebar--mobile-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  /* Mobile overlay (body class) */
+  body.afx-sidebar-overlay-visible::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 18, 0.5);
+    z-index: calc(var(--z-modal) - 1);
+    backdrop-filter: blur(2px);
+    animation: overlayIn var(--transition-base) ease;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}

@@ -1,0 +1,154 @@
+/* ── AFX Layout Shell ───────────────────────────────────────────────────── */
+
+.afx-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ── Sidebar column ───────────────────────────────────────────────────── */
+.afx-layout__sidebar {
+  flex-shrink: 0;
+  /* Width is controlled by the Sidebar component itself */
+}
+
+/* ── Main column ──────────────────────────────────────────────────────── */
+.afx-layout__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Topbar row ───────────────────────────────────────────────────────── */
+.afx-layout__topbar {
+  flex-shrink: 0;
+}
+
+/* ── Content area ─────────────────────────────────────────────────────── */
+.afx-layout__content {
+  flex: 1;
+  padding: var(--space-6) var(--content-padding);
+  overflow-y: auto;
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Section headers (used across all pages) ──────────────────────────── */
+.afx-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.afx-page-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.afx-page-header__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.afx-page-header__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.afx-page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ── Grid layouts used across pages ───────────────────────────────────── */
+.afx-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.afx-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.afx-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+/* ── Section spacing ──────────────────────────────────────────────────── */
+.afx-section {
+  margin-bottom: var(--space-8);
+}
+
+.afx-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.afx-section__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.afx-section__link {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.afx-section__link:hover { text-decoration: underline; }
+
+/* ── Responsive breakpoints ───────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .afx-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .afx-layout__content { padding: var(--space-5) var(--space-5); }
+  .afx-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  /* On mobile, sidebar is a fixed overlay — main takes full width */
+  .afx-layout__sidebar {
+    position: fixed;
+  }
+
+  .afx-layout__content {
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .afx-grid-4,
+  .afx-grid-3,
+  .afx-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .afx-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .afx-layout__content { padding: var(--space-4) var(--space-3); }
+}
