@@ -201,7 +201,12 @@ export class Component {
     // 1. Remove all DOM-level event listeners from the old tree
     this._teardownListeners();
 
-    // 2. Unmount children so they clean themselves up
+    // 2. Remove store subscriptions — afterMount() will re-register them.
+    //    Without this, every rerender duplicates subscribers and any
+    //    store mutation iterates a growing Set, freezing the tab.
+    this._teardownSubscriptions();
+
+    // 3. Unmount children so they clean themselves up
     this._unmountChildren();
 
     // 3. Replace the inner DOM

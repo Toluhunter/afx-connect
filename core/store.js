@@ -251,7 +251,10 @@ function createStore(initialState) {
     const handlers = _subscribers.get(key);
     if (!handlers || handlers.size === 0) return;
 
-    handlers.forEach((handler) => {
+    // Snapshot before iterating. Handlers may subscribe/unsubscribe
+    // synchronously (e.g. when a rerender re-runs afterMount), and we
+    // do not want this notification to fire handlers added mid-iteration.
+    [...handlers].forEach((handler) => {
       try {
         handler(newValue, oldValue);
       } catch (err) {
